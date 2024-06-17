@@ -3,7 +3,7 @@ package app.request;
 import lombok.Getter;
 
 @Getter
-public class UserRequest {
+public class CreateUserRequest {
 
     private String firstName;
     private String secondName;

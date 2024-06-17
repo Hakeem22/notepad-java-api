@@ -3,7 +3,7 @@ package app.request;
 import lombok.Getter;
 
 @Getter
-public class NoteRequest {
+public class CreateNoteRequest {
 
     private int userId;
     private String subject;

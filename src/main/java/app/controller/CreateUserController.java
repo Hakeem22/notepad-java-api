@@ -1,6 +1,6 @@
 package app.controller;
 
-import app.request.UserRequest;
+import app.request.CreateUserRequest;
 import app.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -21,8 +21,8 @@ public class CreateUserController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createUser(@RequestBody UserRequest userRequest) {
-        userService.createAndSaveUser(userRequest);
+    public ResponseEntity<String> createUser(@RequestBody CreateUserRequest createUserRequest) {
+        userService.createAndSaveUser(createUserRequest);
 
         return ResponseEntity.ok("");
     }

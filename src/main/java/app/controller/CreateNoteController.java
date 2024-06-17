@@ -1,6 +1,6 @@
 package app.controller;
 
-import app.request.NoteRequest;
+import app.request.CreateNoteRequest;
 import app.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -21,8 +21,8 @@ public class CreateNoteController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createNote(@RequestBody NoteRequest noteRequest) {
-        userService.createAndSaveNote(noteRequest);
+    public ResponseEntity<String> createNote(@RequestBody CreateNoteRequest createNoteRequest) {
+        userService.createAndSaveNote(createNoteRequest);
 
         return ResponseEntity.ok("");
     }
