@@ -4,8 +4,8 @@ import app.entity.Notes;
 import app.entity.User;
 import app.repository.NoteRepository;
 import app.repository.UserRepository;
-import app.request.CreateNoteRequest;
-import app.request.CreateUserRequest;
+import app.request.NoteRequest;
+import app.request.UserRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,21 +23,39 @@ public class UserService {
         this.noteRepository = noteRepository;
     }
 
-    public void createAndSaveUser(CreateUserRequest createUserRequest) {
-        User user = User.builder().firstName(createUserRequest.getFirstName()).firstName(createUserRequest.getFirstName()).
-                secondName(createUserRequest.getSecondName()).emailAddress(createUserRequest.getEmailAddress()).build();
+    public void createAndSaveUser(UserRequest userRequest) {
+        User user = User.builder().firstName(userRequest.getFirstName()).firstName(userRequest.getFirstName()).
+                secondName(userRequest.getSecondName()).emailAddress(userRequest.getEmailAddress()).build();
 
         userRepository.save(user);
     }
 
-    public void createAndSaveNote(CreateNoteRequest createNoteRequest) {
-        User user = userRepository.findById(createNoteRequest.getUserId());
+    public void createAndSaveNote(NoteRequest noteRequest) {
+        User user = userRepository.findById(noteRequest.getUserId());
 
         //TODO if user returns a null, then need to return status code to reflect this.
 
-        Notes notes = Notes.builder().user(user).text(createNoteRequest.getNote()).subject(createNoteRequest.getSubject()).build();
+        Notes notes = Notes.builder().user(user).text(noteRequest.getNote()).
+                subject(noteRequest.getSubject()).build();
 
         noteRepository.save(notes);
+    }
+
+    public void updateNoteAndSave(int id, NoteRequest updateNoteRequest) {
+        //TODO if user returns a null, then need to return status code to reflect this.
+        User user = userRepository.findById(updateNoteRequest.getUserId());
+
+        Notes note = noteRepository.findById(id);
+
+        //TODO if user returns a null, then need to return status code to reflect this.
+        if (note == null) {
+            return;
+        }
+
+        note =  Notes.builder().id(id).text(updateNoteRequest.getNote()).user(user).
+                subject(updateNoteRequest.getSubject()).build();
+
+        noteRepository.save(note);
     }
 
     public List<Notes> retrieveAllNotes(int userId) {
